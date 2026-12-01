@@ -16,6 +16,9 @@ let allplants=[];
 
 
 const liste_plants = document.getElementById("liste-plants");
+const dialog = document.getElementById("dialog");
+const btn_ajouter = document.getElementById("btn_ajouter");
+
 
 function crreteplant(plant){
      
@@ -24,7 +27,7 @@ function crreteplant(plant){
 liste_plants.appendChild(article);
 
     const imag = document.createElement("img")
-    imag.className = "rounded-t-[8px] w-full"
+    imag.className = "rounded-t-[8px] w-full h-[250px] object-cover"
     imag.src = plant.image
     article.appendChild(imag);
 
@@ -51,7 +54,7 @@ liste_plants.appendChild(article);
 
    const price = document.createElement("p");
    price.className ="text-[18px] font-semibold"
-   price.textContent = plant.price
+   price.textContent = plant.price + "DH"
    div.appendChild(price);
 
    const div2 = document.createElement("div");
@@ -79,9 +82,14 @@ function afficherplants(plantes){
     plantes.forEach( plante => {
         crreteplant(plante);
     })
+    
 }
 
 
+btn_ajouter.addEventListener("click",()=>{
+    dialog.showModal();
+    
+})
 
 
 
