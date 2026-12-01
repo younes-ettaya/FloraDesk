@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-slate-400">
+    <header>
+        <nav class="bg-white">
+            <p class="text-[22px] font-bold p-4">FloraDesk</p>
+            <i class="fa-solid fa-list"></i>
+        </nav>
+    </header>
+    <main>
+        <section class="flex flex-col gap-3 p-4">
+            <div class="flex flex-col gap-1">
+                <p class="text-green-800 text-[12px]">TABLEAU DE BORD</p>
+                <h1 class="font-bold text-[28px]">Vue d’ensemble</h1>
+                <p class="text-gray-500">Votre pépinière, en un coup d’œil.</p>
+            </div>
+        </section>
+    </main>
+    <section class="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4">
+        <div class="border  border-slate-500 rounded-[10px]  p-2">
+            <p class="font-semibold">Références</p>
+            <p class="font-bold text-[22px]">87</p>
+            <p class="text-[12px]">Espèces au catalogue</p>
+        </div>
+        <div class="border border-slate-500 rounded-[10px] p-2">
+            <p class="font-semibold">Références</p>
+            <p class="font-bold text-[22px]">44</p>
+            <p class="text-[12px]">Espèces au catalogue</p>
+        </div>
+        <div class="border border-slate-500 rounded-[10px]  p-2">
+            <p class="font-semibold">Références</p>
+            <p class="font-bold text-[22px]">64</p>
+            <p class="text-[12px]">Espèces au catalogue</p>
+        </div>
+        <div class="border border-slate-500 rounded-[10px]  p-2">
+            <p class="font-semibold">Références</p>
+            <p class="font-bold text-[22px]">52</p>
+            <p class="text-[12px]">Espèces au catalogue</p>
+        </div>
+    </section>
+    <section class="m-4">
+        <div class="flex flex-col gap-2 bg-emerald-700 p-4 rounded-[10px]">
+            <div class="flex flex-col">
+                <label for="text" class="font-medium">ville *</label>
+                <input type="text" id="recherche_ville" class="border border-gray-500 bg-slate-400 p-2  rounded-[10px]">
+            </div>
+            <div class="flex justify-between">
+                <p class="text-[14px]">MÉTÉO DE LA PÉPINIÈRE</p>
+                <p class="text-[14px]">Open-Meteo</p>
+            </div>
+            <div>
+                <p class="font-bold">ville,Maroc</p>
+            </div>
+            <div class="flex gap-2 items-center">
+
+
+                <div>
+                    <p class="text-[40px] font-bold ">22°</p>
+                </div>
+
+                <div>
+                    <p>Partiellement nuageux</p>
+                    <p>Vent 12 km/h · Pluie 0 mm</p>
+                </div>
+
+            </div>
+            <hr>
+            <div class="flex flex-col gap-2">
+                <p class="text-[14px]">LE CONSEIL DU JOUR</p>
+                <p class="text-[14px]">Vérifiez l’humidité du sol avant d’arroser.</p>
+                <p class="text-[10px]">Exemple météo · 30 nov. à 09:00</p>
+            </div>
+        </div>
+    </section>
+    <section class="m-4" hidden>
+        <div>
+            <p class="text-green-800 text-[12px]">ENRICHIR LE CATALOGUE</p>
+            <h2 class="text-[26px] font-bold">Ajouter une plante</h2>
+            <p class="text-gray-500 text-[14px]">Les champs marqués d’un * sont obligatoires.</p>
+        </div>
+        <dialog>
+
+            <form class="grid grid-cols-1 gap-2 md:grid-cols-4 lg:grid-cols-6">
+                <div class="flex flex-col gap-2 md:col-span-2 lg:col-span-2">
+
+                    <label for="text">Nom commun *</label>
+                    <input type="text" class="rounded-[10px] border border-x-slate-600 p-2" name="text"
+                        placeholder="Ex. Monstera deliciosa" required>
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-1 lg:col-span-2">
+
+                    <label for="text">Nom scientifique *</label>
+                    <input type="text" class="rounded-[10px] border border-x-slate-600 p-2" name="text"
+                        placeholder="Ex. Monstera deliciosa" required>
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-1 lg:col-span-2">
+                    <label for="text">Cateygory *</label>
+                    <select name="option" id="Catégorie" class="rounded-[10px] border border-x-slate-600 p-2">
+                        <option value="hhh">Dddd</option>
+                        <option value="hhh">hhhhh</option>
+                        <option value="hhh">hhhhh</option>
+                        <option value="hhh">hhhhh</option>
+                    </select>
+
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2">
+                    <label for="text">Exposition *</label>
+                    <select name="option" id="Catégorie" class="rounded-[10px] border border-x-slate-600 p-2">
+                        <option value="hhh">Dddd</option>
+                        <option value="hhh">hhhhh</option>
+                        <option value="hhh">hhhhh</option>
+                        <option value="hhh">hhhhh</option>
+                    </select>
+
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 md:col-span-4 lg:col-span-2">
+                    <div class="flex flex-col gap-2">
+                        <label for="nomber">Quantité *</label>
+                        <input type="nomber" class="rounded-[10px] border border-x-slate-600 p-2" name="text"
+                            placeholder="0" required>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="nomber">Prix unitaire (DH) *</label>
+                        <input type="nomber" class="rounded-[10px] border border-x-slate-600 p-2" name="nomber"
+                            placeholder="0,00" required>
+                    </div>
+
+                </div>
+                <div class="flex flex-col gap-2 md:col-span-4 lg:col-span-2">
+                    <label for="URL">URL de l’image</label>
+                    <input type="url" class="rounded-[10px] border border-x-slate-600 p-2" name="nomber"
+                        placeholder="https://…" required>
+
+                </div>
+                <div class="md:col-span-4 lg:col-span-6">
+
+                    <p class="bg-red-200 text-red-900 p-2 rounded-[10px]">Stock critique dès 5 unités ou moins.</p>
+                </div>
+
+                <div class="md:col-span-1">
+                    <button class="bg-green-800 text-white w-full p-2 rounded-[10px] ">Ajouter une plante</button>
+                </div>
+
+            </form>
+        </dialog>
+    </section>
+
+    <section class="grid grid-cols-1 gap-2 m-4">
+        <div>
+            <h3 class="font-medium text-[25px]">Vos plantes</h3>
+            <p class="text-gray-500 text-[13px]">6 plantes · 4 catégories</p>
+        </div>
+        <div class="rounded-[10px] border border-x-slate-600 p-2">
+            <label for="text">R</label>
+            <input type="text" id="recherche_plantes" name="text" placeholder="Nom commun ou scientifique">
+        </div>
+        <div>
+
+            <p class="bg-red-200 text-red-900 p-2 rounded-[10px]">Stock critique dès 5 unités ou moins.</p>
+        </div>
+
+        <div id="liste-plants" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- <article class="border border-neutral-500 rounded-[10px] ">
+                <img src="asset\Drapeau_img.png" class="rounded-t-[8px] w-full">
+                <div class="p-3">
+                    <p class="text-green-700 text-[13px]">AROMATIQUE</p>
+                    <h3 class="font-semibold">Basilic</h3>
+                    <p class="text-zinc-600 text-[14px]">Ocimum basilicum</p>
+                    <p class="text-[18px] font-semibold">25 DH</p>
+                    <div class="flex flex-wrap justify-around">
+                        <button
+                            class="bg-white border border-zinc-500 px-4 py-2 rounded-[8px] font-medium">Modifier</button>
+                        <button
+                            class="bg-white border border-zinc-500 px-4 py-2 rounded-[8px] font-medium text-orange-800">Supprimer</button>
+
+                    </div>
+                </div>
+            </article> -->
+        </div>
+    </section>
+
+</body>
+
+</html>
