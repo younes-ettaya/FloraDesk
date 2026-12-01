@@ -18,6 +18,7 @@ let allplants=[];
 const liste_plants = document.getElementById("liste-plants");
 const dialog = document.getElementById("dialog");
 const btn_ajouter = document.getElementById("btn_ajouter");
+const Annuler_Ajouter = document.getElementById("Annuler_Ajouter");
 
 
 function crreteplant(plant){
@@ -37,18 +38,18 @@ liste_plants.appendChild(article);
 
     
    const cateygory = document.createElement("p");
-   cateygory.className="text-green-700 text-[13px]";
+   cateygory.className="bg-green-900 text-white font-normal text-[14px] w-fit p-1 rounded-[8px]";
    cateygory.textContent = plant.category
    div.appendChild(cateygory);
 
    const nome = document.createElement("h3");
-   nome.className = "font-semibold";
+   nome.className = "font-semibold text-[20px]";
    nome.textContent = plant.name
    div.appendChild(nome);
 
 
    const scientificname = document.createElement("p");
-   scientificname.className ="text-zinc-600 text-[14px]";
+   scientificname.className ="text-zinc-600 text-[14px] ";
    scientificname.textContent=plant.scientificName
    div.appendChild(scientificname);
 
@@ -88,6 +89,10 @@ function afficherplants(plantes){
 
 btn_ajouter.addEventListener("click",()=>{
     dialog.showModal();
+    
+})
+Annuler_Ajouter.addEventListener("click",()=>{
+    dialog.close();
     
 })
 
