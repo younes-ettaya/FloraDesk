@@ -29,31 +29,32 @@
 
         <section class="grid grid-cols-2 gap-4 p-4 m-4 rounded-2xl bg-white lg:grid-cols-4">
 
-    <div class="border border-green-200 bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-        <p class="font-semibold text-green-800">Références</p>
-        <p class="font-bold text-3xl text-green-950 my-2" id="reference">87</p>
-        <p class="text-xs text-gray-500">Espèces au catalogue</p>
-    </div>
+            <div class="border border-green-200 bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                <p class="font-semibold text-green-800">Références</p>
+                <p class="font-bold text-3xl text-green-950 my-2" id="reference">87</p>
+                <p class="text-xs text-gray-500">Espèces au catalogue</p>
+            </div>
 
-    <div class="border border-blue-200 bg-blue-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-        <p class="font-semibold text-blue-800">Unités</p>
-        <p class="font-bold text-3xl text-blue-950 my-2" id="stock_totale">44</p>
-        <p class="text-xs text-gray-500">Espèces au catalogue</p>
-    </div>
+            <div class="border border-blue-200 bg-blue-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                <p class="font-semibold text-blue-800">Unités</p>
+                <p class="font-bold text-3xl text-blue-950 my-2" id="stock_totale">44</p>
+                <p class="text-xs text-gray-500">Espèces au catalogue</p>
+            </div>
 
-    <div class="border border-emerald-200 bg-emerald-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-        <p class="font-semibold text-emerald-800">Valeur totale du stock</p>
-        <p class="font-bold text-3xl text-emerald-950 my-2" id="totale_Prix">64</p>
-        <p class="text-xs text-gray-500">Valeur totale du stock</p>
-    </div>
+            <div
+                class="border border-emerald-200 bg-emerald-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                <p class="font-semibold text-emerald-800">Valeur totale du stock</p>
+                <p class="font-bold text-3xl text-emerald-950 my-2" id="totale_Prix">64</p>
+                <p class="text-xs text-gray-500">Valeur totale du stock</p>
+            </div>
 
-    <div class="border border-red-200 bg-red-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-        <p class="font-semibold text-red-800">Stock critique 5</p>
-        <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5">52</p>
-        <p class="text-xs text-gray-500">Espèces au catalogue</p>
-    </div>
+            <div class="border border-red-200 bg-red-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                <p class="font-semibold text-red-800">Stock critique 5</p>
+                <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5">52</p>
+                <p class="text-xs text-gray-500">Espèces au catalogue</p>
+            </div>
 
-</section>
+        </section>
         <section class="m-4 bg-emerald-800 text-white rounded-2xl p-5 flex flex-col gap-4">
 
             <header>
@@ -164,7 +165,7 @@
                     <div class="flex flex-col gap-2 md:col-span-2 ">
                         <label for="categorie_ajout" class="font-bold">Catégorie *</label>
                         <select name="option" id="categorie_ajout" class="rounded-[10px] border border-lime-500 p-2">
-                                <option value="">Choisir une catégorie</option>
+                            <option value="">Choisir une catégorie</option>
 
                         </select>
                         <p class="text-red-700 text-[14px]" id="error_categorie"></p>
@@ -174,7 +175,7 @@
                     <div class="flex flex-col gap-2 md:col-span-4 ">
                         <label for="exposition_ajout" class="font-bold">Exposition *</label>
                         <select name="option" id="exposition_ajout" class="rounded-[10px] border border-lime-500 p-2">
-                                <option value="">Choisir une exposition</option>
+                            <option value="">Choisir une exposition</option>
 
                         </select>
                         <p class="text-red-700 text-[14px]" id="error_exposition"></p>
@@ -242,7 +243,7 @@
                     <label for="filtre_categorie" class="font-bold">Catergory*</label>
                     <select name="option" id="filtre_categorie" class="rounded-[14px] border border-lime-800 p-2">
                         <option value="Aucune">Aucune</option>
-                        
+
                     </select>
                 </div>
                 <div class=" flex flex-col gap-2 md:col-span-1">
@@ -297,6 +298,33 @@
             </div>
         </section>
 
+
+        <dialog id="confirm-box"
+            class="m-auto w-[90%] max-w-[400px] rounded-2xl bg-white p-6 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
+
+            <div class="flex flex-col items-center gap-4">
+
+                <div class="flex items-center justify-center w-16 h-16 rounded-full bg-red-100 text-red-600 text-2xl"><i
+                        class="fa-solid fa-triangle-exclamation"></i></div>
+
+                <h2 class="text-xl font-bold text-gray-900">Supprimer cette plante ?</h2>
+
+                <p class="text-sm text-gray-500 text-center">Cette action est définitive et ne peut pas être annulée.
+                </p>
+
+                <div class="flex gap-3 w-full mt-3">
+
+                    <button id="cancle-delete" type="button"
+                        class="flex-1 border border-gray-300 rounded-xl px-4 py-3 font-medium hover:bg-gray-100 cursor-pointer transition">Annuler</button>
+
+                    <button id="confirm-delete" type="button"
+                        class="flex-1 bg-red-600 text-white rounded-xl px-4 py-3 font-medium hover:bg-red-700 cursor-pointer transition">Supprimer
+                        la plante</button>
+
+                </div>
+            </div>
+
+        </dialog>
     </main>
 </body>
 
