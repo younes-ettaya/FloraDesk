@@ -27,28 +27,33 @@
 
         </section>
 
-        <section class="grid grid-cols-2  gap-3 p-4 m-4 rounded-[8px] bg-white lg:grid-cols-4">
-            <div class="border bg-slate-100 border-slate-500 rounded-[10px]  p-2">
-                <p class="font-semibold">Références</p>
-                <p class="font-bold text-[22px]">87</p>
-                <p class="text-[12px]">Espèces au catalogue</p>
-            </div>
-            <div class="border bg-slate-100 border-slate-500 rounded-[10px] p-2">
-                <p class="font-semibold">Références</p>
-                <p class="font-bold text-[22px]">44</p>
-                <p class="text-[12px]">Espèces au catalogue</p>
-            </div>
-            <div class="border bg-slate-100 border-slate-500 rounded-[10px]  p-2">
-                <p class="font-semibold">Références</p>
-                <p class="font-bold text-[22px]">64</p>
-                <p class="text-[12px]">Espèces au catalogue</p>
-            </div>
-            <div class="border bg-slate-100 border-slate-500 rounded-[10px]  p-2">
-                <p class="font-semibold">Références</p>
-                <p class="font-bold text-[22px]">52</p>
-                <p class="text-[12px]">Espèces au catalogue</p>
-            </div>
-        </section>
+        <section class="grid grid-cols-2 gap-4 p-4 m-4 rounded-2xl bg-white lg:grid-cols-4">
+
+    <div class="border border-green-200 bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+        <p class="font-semibold text-green-800">Références</p>
+        <p class="font-bold text-3xl text-green-950 my-2" id="reference">87</p>
+        <p class="text-xs text-gray-500">Espèces au catalogue</p>
+    </div>
+
+    <div class="border border-blue-200 bg-blue-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+        <p class="font-semibold text-blue-800">Unités</p>
+        <p class="font-bold text-3xl text-blue-950 my-2" id="stock_totale">44</p>
+        <p class="text-xs text-gray-500">Espèces au catalogue</p>
+    </div>
+
+    <div class="border border-emerald-200 bg-emerald-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+        <p class="font-semibold text-emerald-800">Valeur totale du stock</p>
+        <p class="font-bold text-3xl text-emerald-950 my-2" id="totale_Prix">64</p>
+        <p class="text-xs text-gray-500">Valeur totale du stock</p>
+    </div>
+
+    <div class="border border-red-200 bg-red-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+        <p class="font-semibold text-red-800">Stock critique 5</p>
+        <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5">52</p>
+        <p class="text-xs text-gray-500">Espèces au catalogue</p>
+    </div>
+
+</section>
         <section class="m-4 bg-emerald-800 text-white rounded-2xl p-5 flex flex-col gap-4">
 
             <header>
@@ -142,7 +147,7 @@
                 id="dialog">
                 <header class="flex justify-between bg-zinc-800 rounded-[8px] p-3 mb-3">
 
-                    <p class="font-bold text-white">Ajouter une plante</p>
+                    <p class="font-bold text-white" id="Action_faire">Ajouter une plante</p>
                     <button class="  text-gray-300 text-[22px] font-bold p-1 rounded-[8px]"
                         id="fermer_formulaire">X</button>
 
@@ -159,10 +164,8 @@
                     <div class="flex flex-col gap-2 md:col-span-2 ">
                         <label for="categorie_ajout" class="font-bold">Catégorie *</label>
                         <select name="option" id="categorie_ajout" class="rounded-[10px] border border-lime-500 p-2">
-                            <option value="hhh">Dddd</option>
-                            <option value="hhh">hhhhh</option>
-                            <option value="hhh">hhhhh</option>
-                            <option value="hhh">hhhhh</option>
+                                <option value="">Choisir une catégorie</option>
+
                         </select>
                         <p class="text-red-700 text-[14px]" id="error_categorie"></p>
 
@@ -171,10 +174,8 @@
                     <div class="flex flex-col gap-2 md:col-span-4 ">
                         <label for="exposition_ajout" class="font-bold">Exposition *</label>
                         <select name="option" id="exposition_ajout" class="rounded-[10px] border border-lime-500 p-2">
-                            <option value="hhh">Dddd</option>
-                            <option value="hhh">hhhhh</option>
-                            <option value="hhh">hhhhh</option>
-                            <option value="hhh">hhhhh</option>
+                                <option value="">Choisir une exposition</option>
+
                         </select>
                         <p class="text-red-700 text-[14px]" id="error_exposition"></p>
 
@@ -197,14 +198,13 @@
                     </div>
 
                     <div class="flex flex-col gap-2 md:col-span-4 ">
-                        <label for="url_input" class="font-bold">URL de l’image *</label>
+                        <label for="url_input" class="font-bold">URL de l’image </label>
                         <input type="url" id="url_input" class="rounded-[10px] border border-lime-500 p-2" name="image"
                             placeholder="https://…" required>
                         <p class="text-red-700 text-[14px]" id="error_url"></p>
 
 
                     </div>
-
 
                     <p class="md:col-span-4  bg-red-200 text-red-900 p-2 rounded-[10px]" hidden>Stock critique dès 5
                         unités ou moins.</p>
@@ -242,9 +242,7 @@
                     <label for="filtre_categorie" class="font-bold">Catergory*</label>
                     <select name="option" id="filtre_categorie" class="rounded-[14px] border border-lime-800 p-2">
                         <option value="Aucune">Aucune</option>
-                        <option value="hhh">hfkdnfkh</option>
-                        <option value="hhh">hfkdnfkh</option>
-                        <option value="hhh">hfkdnfkh</option>
+                        
                     </select>
                 </div>
                 <div class=" flex flex-col gap-2 md:col-span-1">
