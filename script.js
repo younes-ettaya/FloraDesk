@@ -49,6 +49,9 @@ const error_Quantité = document.getElementById("error_Quantité");
 const error_prix = document.getElementById("error_prix");
 const error_url = document.getElementById("error_url");
 
+const confirm_box = document.getElementById("confirm-box");
+const cancle_delete = document.getElementById("cancle-delete");
+const confirm_delete = document.getElementById("confirm-delete");
 
 const filtre_categorie = document.getElementById("filtre_categorie");
 
@@ -139,6 +142,22 @@ function crreteplant(plant) {
 
     const button_Supprimer = document.createElement("button");
     button_Supprimer.className = "bg-white border border-zinc-500 px-4 py-2 rounded-[15px] font-medium text-orange-800";
+    button_Supprimer.addEventListener("click", () => {
+        confirm_box.showModal();
+        cancle_delete.onclick = () => {
+            confirm_box.close();
+        }
+
+        
+        confirm_delete.onclick = () => {
+            Supprimer(plant.id);
+            confirm_box.close();
+        };
+
+        
+        
+        
+    });
     div4.appendChild(button_Supprimer);
 
     const icon2 = document.createElement("i");
@@ -288,6 +307,7 @@ function Ajouter() {
 
 }
 
+// fonction de charer input est la fonction qui  return la modification  
 function modifier(plant) {
     Valider = plant.id
     nom_commun.value = plant.name,
@@ -300,7 +320,6 @@ function modifier(plant) {
 
 
 }
-
 function returninputModifer() {
     const plant = allplants.find((p) => p.id === Valider)
     plant.name = nom_commun.value;
@@ -312,6 +331,11 @@ function returninputModifer() {
     Formailaire.reset();
 }
 
+function Supprimer(id){
+ allplants  = allplants.filter( plante => plante.id !== id)
+  afficherplants(allplants);
+
+}
 
 // les fonction de charger les options de chaque input categories 
 function getCategories() {
