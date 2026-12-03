@@ -27,7 +27,7 @@
 
         </section>
 
-        <section class="grid grid-cols-2 gap-4 p-4 m-4 rounded-2xl bg-white lg:grid-cols-4">
+        <section class="grid grid-cols-1 gap-4 p-4 m-4 rounded-2xl bg-white md:grid-cols-2 lg:grid-cols-4">
 
             <div class="border border-green-200 bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                 <p class="font-semibold text-green-800">Références</p>
@@ -49,7 +49,7 @@
             </div>
 
             <div class="border border-red-200 bg-red-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-                <p class="font-semibold text-red-800">Stock critique 5</p>
+                <p class="font-semibold text-red-800">Stock critique </p>
                 <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5"></p>
                 <p class="text-xs text-gray-500">Espèces au catalogue</p>
             </div>
@@ -64,21 +64,20 @@
 
             <div class="flex flex-col sm:flex-row gap-2">
 
-                <input type="text" id="recherche_ville" aria-label="Nom de la ville" placeholder="Nom de la ville"
+                <input type="text" id="input_ville" value="youssoufia" aria-label="Nom de la ville" placeholder="Nom de la ville"
                     class="bg-white text-slate-800 rounded-lg p-3 flex-1 min-w-0 outline-none">
 
                 <button type="button"
-                    class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-medium px-4 py-3 rounded-lg transition">
+                    class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-medium px-4 py-3 rounded-lg transition" id="button_recher_ville">
                     <i class="fa-solid fa-magnifying-glass"></i>
                     Rechercher
                 </button>
             </div>
-
+             <p class="text-xs text-emerald-200" id="message_meteo"></p>
             <hr class="border-emerald-600">
 
-            <h3 class="font-semibold text-lg">
-                <i class="fa-solid fa-location-dot"></i>
-                Marrakech, Maroc
+            <h3 class="font-semibold text-lg" id="ville_localiser">
+                
             </h3>
 
             <div class="flex flex-wrap justify-between items-center gap-4">
@@ -88,22 +87,21 @@
                     <i class="fa-solid fa-sun text-yellow-400 text-5xl"></i>
 
                     <div>
-                        <p class="text-5xl font-bold">22°C</p>
-                        <p class="text-emerald-200">Ensoleillé</p>
+                        <p class="text-5xl font-bold" id="temperateur"></p>
                     </div>
 
                 </div>
 
                 <div class="flex flex-col gap-2">
 
-                    <p class="flex items-center gap-2">
+                    <p class="flex items-center gap-2" id="wind_speed">
                         <i class="fa-solid fa-wind"></i>
-                        Vent 12 km/h
+                    
                     </p>
 
-                    <p class="flex items-center gap-2">
+                    <p class="flex items-center gap-2" id="Pluie">
                         <i class="fa-solid fa-droplet"></i>
-                        Pluie 0 mm
+                      
                     </p>
 
                 </div>
@@ -123,9 +121,7 @@
                     Vérifiez l’humidité du sol avant d’arroser.
                 </p>
 
-                <p class="text-xs text-emerald-200">
-                    Exemple météo · 30 nov. à 09:00
-                </p>
+              
 
             </footer>
 
