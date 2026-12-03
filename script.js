@@ -36,9 +36,10 @@ const Quantité_nmber = document.getElementById("Quantité_nmber");
 const prix_input = document.getElementById("prix_input");
 const url_input = document.getElementById("url_input");
 const Formailaire = document.getElementById("Formailaire");
+const reset_formulaire_recherche = document.getElementById("reset_formulaire_recherche");
 
 
-
+const Formailaire_recherhce = document.getElementById("Formailaire_recherhce");
 
 
 const enregistrer_ajoute = document.getElementById("enregistrer_ajoute");
@@ -61,19 +62,22 @@ const stock_totale = document.getElementById("stock_totale");
 const totale_Prix = document.getElementById("totale_Prix");
 const Stock_critique_5 = document.getElementById("Stock_critique_5");
 
+const Tri = document.getElementById("Tri");
 
 const Action_faire = document.getElementById("Action_faire");
 
 
+const recherche_nom = document.getElementById("recherche_nom");
+
 function crreteplant(plant) {
 
     const article = document.createElement("article");
-    article.className = "border border-neutral-500 rounded-[10px]";
+    article.className = "border border-neutral-500 rounded-[10px] hover:shadow-2xl";
     liste_plants.appendChild(article);
 
     const imag = document.createElement("img");
     imag.className = "rounded-t-[8px] w-full h-[250px] object-cover";
-    imag.src = plant?.image || "asset/Drapeau_img.png";
+    imag.src = plant?.image || "asset/par_defaut.png";
     article.appendChild(imag);
 
     const div = document.createElement("div");
@@ -90,7 +94,7 @@ function crreteplant(plant) {
     div1.appendChild(nome);
 
     const category = document.createElement("p");
-    category.className = "text-green-700 font-medium text-[11px] h-fit bg-slate-400 p-1 rounded-[14px]";
+    category.className = "text-green-700 font-medium text-[13px] bg-orange-300 p-1 rounded-[14px] ";
     category.textContent = plant.category;
     div1.appendChild(category);
 
@@ -104,29 +108,41 @@ function crreteplant(plant) {
     div2.appendChild(price);
 
     const scientificname = document.createElement("p");
-    scientificname.className = "text-zinc-800 text-[12px]";
-    scientificname.textContent = plant.scientificName;
+    scientificname.className = "text-white bg-gray-400 rounded-[10px] p-1 font-bold text-[12px]";
+    scientificname.textContent = "Quantité : " + plant.quantity;
     div2.appendChild(scientificname);
 
     const div3 = document.createElement("div");
-    div3.className = "flex gap-2 items-center";
+    div3.className = "flex justify-between gap-2 items-center";
     div.appendChild(div3);
-
-    const iconSun = document.createElement("i");
-    iconSun.className = "fa-regular fa-sun text-yellow-400";
-    div3.appendChild(iconSun);
 
     const soleil = document.createElement("p");
     soleil.className = "font-semibold";
-    soleil.textContent = plant.exposition;
     div3.appendChild(soleil);
+
+    const iconSun = document.createElement("i");
+    iconSun.className = "fa-regular fa-sun text-yellow-400";
+    soleil.appendChild(iconSun);
+
+    soleil.append(" " + plant.exposition);
+
+    if (plant.quantity <= 5) {
+
+        const stock = document.createElement("p");
+
+        stock.className = "bg-orange-700 p-1 border border-y-orange-950 rounded-[12px] font-medium text-slate-950";
+
+        stock.textContent = "Stock critique";
+
+        div3.appendChild(stock);
+    }
 
     const div4 = document.createElement("div");
     div4.className = "flex flex-wrap gap-2 justify-around";
     div.appendChild(div4);
 
     const button_Modifier = document.createElement("button");
-    button_Modifier.className = "bg-white border border-zinc-500 px-4 py-2 rounded-[15px] font-medium";
+    button_Modifier.className = "bg-white border hover:shadow-md border-zinc-500 px-4 py-2 rounded-[15px] font-medium";
     button_Modifier.addEventListener("click", () => {
         dialog.showModal();
         modifier(plant);
@@ -141,22 +157,23 @@ function crreteplant(plant) {
     button_Modifier.append(" Modifier");
 
     const button_Supprimer = document.createElement("button");
-    button_Supprimer.className = "bg-white border border-zinc-500 px-4 py-2 rounded-[15px] font-medium text-orange-800";
+    button_Supprimer.className = "bg-white border hover:shadow-md border-zinc-500 px-4 py-2 rounded-[15px] font-medium text-orange-800";
     button_Supprimer.addEventListener("click", () => {
         confirm_box.showModal();
         cancle_delete.onclick = () => {
             confirm_box.close();
         }
 
-        
+
         confirm_delete.onclick = () => {
             Supprimer(plant.id);
+            Statistique();
             confirm_box.close();
         };
 
-        
-        
-        
+
+
+
     });
     div4.appendChild(button_Supprimer);
 
@@ -184,13 +201,22 @@ btn_ajouter.addEventListener("click", () => {
 })
 Annuler_Ajouter.addEventListener("click", () => {
     Action_faire.textContent = "Ajouter une plante";
+    nom_commun.removeAttribute("disabled")
+    exposition_ajout.removeAttribute("disabled")
+    url_input.removeAttribute("disabled")
+    Valider = null
     Formailaire.reset();
     dialog.close();
+
 
 
 })
 fermer_formulaire.addEventListener("click", () => {
     Action_faire.textContent = "Ajouter une plante";
+    nom_commun.removeAttribute("disabled")
+    exposition_ajout.removeAttribute("disabled")
+    url_input.removeAttribute("disabled")
+    Valider = null;
     Formailaire.reset();
     dialog.close();
 
@@ -256,35 +282,35 @@ url_input.addEventListener("input", (e) => {
 
 //fonctionnaliter de valider les champs
 function validation() {
-    let valider = true;
+    let cheker = true;
     if (nom_commun.value == "") {
         error_nom.textContent = " nom et vide "
-        valider = false;
+        cheker = false;
 
     }
     if (categorie_ajout.value == "") {
         error_categorie.textContent = "categorie et vide "
-        valider = false;
+        cheker = false;
 
     }
     if (exposition_ajout.value == "") {
         error_exposition.textContent = "exposition et vide "
-        valider = false;
+        cheker = false;
 
     }
     if (Quantité_nmber.value == "") {
         error_Quantité.textContent = "Quantité et vide "
-        valider = false;
+        cheker = false;
 
     }
     if (prix_input.value == "") {
         error_prix.textContent = "prix et vide "
-        valider = false;
+        cheker = false;
 
     }
 
 
-    return valider;
+    return cheker;
 
 
 
@@ -294,6 +320,7 @@ function validation() {
 // fonctionalite d'ajoute une plante
 function Ajouter() {
     let obj = {
+        id: Date.now(),
         name: nom_commun.value,
         category: categorie_ajout.value,
         exposition: exposition_ajout.value,
@@ -311,30 +338,73 @@ function Ajouter() {
 function modifier(plant) {
     Valider = plant.id
     nom_commun.value = plant.name,
+        nom_commun.setAttribute("disabled", "")
     categorie_ajout.value = plant.category
     exposition_ajout.value = plant.exposition
+    exposition_ajout.setAttribute("disabled", "")
     Quantité_nmber.value = plant.quantity
     prix_input.value = plant.price
     url_input.value = plant.image
+    url_input.setAttribute("disabled", "")
     Action_faire.textContent = "Modification";
 
 
 }
-function returninputModifer() {
-    const plant = allplants.find((p) => p.id === Valider)
+function returninputModifer(id) {
+    const plant = allplants.find((p) => p.id === id)
     plant.name = nom_commun.value;
     plant.category = categorie_ajout.value;
     plant.exposition = exposition_ajout.value;
     plant.quantity = Number(Quantité_nmber.value);
     plant.price = prix_input.value;
     plant.image = url_input.value;
+    nom_commun.removeAttribute("disabled");
+    exposition_ajout.removeAttribute("disabled");
+    url_input.removeAttribute("disabled");
+    Valider = null;
     Formailaire.reset();
 }
 
-function Supprimer(id){
- allplants  = allplants.filter( plante => plante.id !== id)
-  afficherplants(allplants);
+function Supprimer(id) {
+    allplants = allplants.filter(plante => plante.id !== id)
+    afficherplants(allplants);
 
+}
+
+function recherche_plante() {
+    const input_recherche = recherche_nom.value.toLowerCase().trim();
+    let resultat5 = allplants.filter(plante => {
+        let recherche_test = plante.name.toLowerCase().includes(input_recherche)
+        let categorie_test
+        if (filtre_categorie.value === "all") {
+            categorie_test = true;
+        } else {
+            categorie_test = plante.category === filtre_categorie.value
+        }
+        return recherche_test && categorie_test
+    });
+    if (Tri.value == "Croissante_Quantité") {
+        resultat5.sort((a, b) => a.quantity - b.quantity);
+    }
+    if (Tri.value == "Décroissante_Quantité") {
+        resultat5.sort((a, b) => b.quantity - a.quantity);
+    }
+    if (Tri.value == "Croissante_Prix") {
+        resultat5.sort((a, b) => a.price - b.price);
+    }
+    if (Tri.value == "Décroissante_Prix") {
+        resultat5.sort((a, b) => b.price - a.price);
+    }
+    if (Tri.value == "Décroissante_Prix") {
+        resultat5.sort((a, b) => b.price - a.price);
+    }
+    if (Tri.value == "A_de_Z") {
+        resultat5.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (Tri.value == "Z_de_A") {
+        resultat5.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    afficherplants(resultat5);
 }
 
 // les fonction de charger les options de chaque input categories 
@@ -391,7 +461,6 @@ function AfficherfilterCategorie() {
 }
 
 
-
 enregistrer_ajoute.addEventListener("click", (e) => {
     e.preventDefault();
 
@@ -400,11 +469,12 @@ enregistrer_ajoute.addEventListener("click", (e) => {
     }
     if (Valider == null) {
         Action_faire.textContent = "Ajouter une plante";
-        Ajouter()
+        Ajouter();
         dialog.close();
     }
-    else if (Valider != 0) {
-        returninputModifer();
+    else if (Valider) {
+        returninputModifer(Valider);
+        Valider = null;
         Action_faire.textContent = "Ajouter une plante";
         dialog.close();
     }
@@ -413,9 +483,17 @@ enregistrer_ajoute.addEventListener("click", (e) => {
 
 })
 
-
-
-
+recherche_nom.addEventListener("input", recherche_plante);
+filtre_categorie.addEventListener("change", recherche_plante);
+Tri.addEventListener("change", recherche_plante)
+reset_formulaire_recherche.addEventListener("click", (e) => {
+    e.preventDefault();
+    Tri.selectedIndex = 0;
+    filtre_categorie.selectedIndex = 0;
+    recherche_nom.value = "";
+    afficherplants(allplants);
+    Formailaire_recherhce.reset();
+})
 
 
 
