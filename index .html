@@ -31,26 +31,26 @@
 
             <div class="border border-green-200 bg-green-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                 <p class="font-semibold text-green-800">Références</p>
-                <p class="font-bold text-3xl text-green-950 my-2" id="reference">87</p>
+                <p class="font-bold text-3xl text-green-950 my-2" id="reference"></p>
                 <p class="text-xs text-gray-500">Espèces au catalogue</p>
             </div>
 
             <div class="border border-blue-200 bg-blue-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                 <p class="font-semibold text-blue-800">Unités</p>
-                <p class="font-bold text-3xl text-blue-950 my-2" id="stock_totale">44</p>
+                <p class="font-bold text-3xl text-blue-950 my-2" id="stock_totale"></p>
                 <p class="text-xs text-gray-500">Espèces au catalogue</p>
             </div>
 
             <div
                 class="border border-emerald-200 bg-emerald-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                 <p class="font-semibold text-emerald-800">Valeur totale du stock</p>
-                <p class="font-bold text-3xl text-emerald-950 my-2" id="totale_Prix">64</p>
+                <p class="font-bold text-3xl text-emerald-950 my-2" id="totale_Prix"></p>
                 <p class="text-xs text-gray-500">Valeur totale du stock</p>
             </div>
 
             <div class="border border-red-200 bg-red-50 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                 <p class="font-semibold text-red-800">Stock critique 5</p>
-                <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5">52</p>
+                <p class="font-bold text-3xl text-red-950 my-2" id="Stock_critique_5"></p>
                 <p class="text-xs text-gray-500">Espèces au catalogue</p>
             </div>
 
@@ -139,17 +139,17 @@
                 </div>
 
                 <button
-                    class="bg-white   md:col-span-2 lg:col-span-2 font-bold hover:bg-green-700 text-black border border-gray-950  w-full p-2 px-4 rounded-[15px] "
+                    class="bg-white   md:col-span-2 lg:col-span-2 font-bold hover:bg-lime-600 text-black border border-gray-950  w-full p-2 px-4 rounded-[15px] "
                     id="btn_ajouter">Ajouter une plante</button>
 
             </div>
             <dialog
-                class="m-auto p-4 border-3 border-neutral-800 rounded-[8px] backdrop:bg-black/50 backdrop:backdrop-blur-sm "
+                class="m-auto p-4  rounded-[18px] backdrop:bg-black/50 backdrop:backdrop-blur-sm "
                 id="dialog">
-                <header class="flex justify-between bg-zinc-800 rounded-[8px] p-3 mb-3">
+                <header class="flex justify-between b rounded-[8px] p-3 mb-3">
 
-                    <p class="font-bold text-white" id="Action_faire">Ajouter une plante</p>
-                    <button class="  text-gray-300 text-[22px] font-bold p-1 rounded-[8px]"
+                    <p class="font-bold text-black text-[26px]" id="Action_faire">Ajouter une plante</p>
+                    <button class="  text-black text-[22px] font-bold p-1 rounded-[8px]"
                         id="fermer_formulaire">X</button>
 
                 </header>
@@ -230,61 +230,62 @@
 
         <section class="grid grid-cols-1  bg-white p-2 rounded-[14px] gap-4 m-4">
             <div>
-                <h3 class="font-medium text-[25px]">Vos plantes</h3>
+                <h3 class="font-bold text-[27px]">Vos plantes</h3>
                 <p class="text-gray-500 text-[13px]" id="compteur_plante">6 plantes</p>
             </div>
-            <form class="grid grid-cols-1 gap-2 md:grid-cols-4">
+            <form class="grid grid-cols-1 gap-2 md:grid-cols-4" id="Formailaire_recherhce">
                 <div class="flex flex-col gap-2 md:col-span-2">
-                    <label for="recherche_nom" class="font-bold">Nom*</label>
+                    <label for="recherche_nom" class="font-bold">Nom</label>
                     <input type="text" id="recherche_nom" placeholder="Rechercher une plante" required
                         class="border border-lime-800 p-2 rounded-[14px]">
                 </div>
                 <div class=" flex flex-col gap-2 md:col-span-1">
-                    <label for="filtre_categorie" class="font-bold">Catergory*</label>
+                    <label for="filtre_categorie" class="font-bold">Catergory</label>
                     <select name="option" id="filtre_categorie" class="rounded-[14px] border border-lime-800 p-2">
-                        <option value="Aucune">Aucune</option>
+                        <option value="all">Aucune</option>
 
                     </select>
                 </div>
                 <div class=" flex flex-col gap-2 md:col-span-1">
-                    <label for="tri_alphabetique" class="font-bold">Tri*</label>
-                    <select name="tri" id="tri_alphabetique" class=" rounded-[14px] border border-lime-800 p-2 ">
-                        <option value="Aucune">Aucune</option>
-                        <option value="A-Z">A-Z</option>
-                        <option value="Z-A">Z-A</option>
+                    <label for="Tri" class="font-bold">Tri</label>
+                    <select name="tri" id="Tri" class=" rounded-[14px] border border-lime-800 p-2 ">
+                        <option value="all">Aucune</option>
+                        <option value="A_de_Z">(A-->Z)</option>
+                        <option value="Z_de_A">(Z-->A)</option>
+                        <option value="Croissante_Quantité">Croissante_Quantité</option>
+                        <option value="Décroissante_Quantité">Décroissante_Quantité</option>
+                        <option value="Croissante_Prix">Croissante_Prix</option>
+                        <option value="Décroissante_Prix">Décroissante_Prix</option>
                     </select>
                 </div>
-                <div class=" flex flex-col gap-2 md:col-span-1">
-                    <label for="tri_prix" class="font-bold">Tri Par prix*</label>
-                    <select name="tri" id="tri_prix" class="rounded-[14px] border border-lime-800 p-2 ">
-                        <option value="Aucune">Aucune</option>
-                        <option value="croissante">croissante</option>
-                        <option value="décroissante">décroissante</option>
-                    </select>
+               
+                <div class=" flex flex-col gap-2 ">
+                    <button class=" bg-green-50 border border-slate-950 hover:bg-lime-600 p-2 rounded-[10px]" id="reset_formulaire_recherche">Reinitialiser</button>
                 </div>
 
 
             </form>
 
-            <div id="liste-plants" class="grid grid-cols-1  gap-4 md:grid-cols-2  lg:grid-cols-3">
+            <div id="liste-plants" class="grid  grid-cols-1  gap-4 md:grid-cols-2  lg:grid-cols-3">
 
                 <!-- <article class="border border-neutral-500 rounded-[10px] ">
                     <img src="asset\Drapeau_img.png" class="rounded-t-[8px] w-full">
                     <div class="flex flex-col gap-2 p-3">
                         <div class="flex justify-between">
                             <h3 class="font-bold text-[20px] ml-5">Basilic</h3>
-                            <p class="text-green-700 font-medium text-[13px] bg-slate-400 p-1 rounded-[14px] ">AROMATIQUE</p>
+                            <p class="text-green-700 font-medium text-[13px] bg-orange-300 p-1 rounded-[14px] ">
+                                AROMATIQUE</p>
 
                         </div>
-                        <div class="flex justify-between"> 
-                            
+                        <div class="flex justify-between">
+
                             <p class="text-[18px] font-bold ml-5 ">25 DH</p>
                             <p class="text-zinc-800 text-[12px]">Ocimum basilicum</p>
                         </div>
-                        <div class="flex gap-2 items-center"> 
+                        <div class="flex justify-between gap-2 items-center">
 
-                            <i class="fa-regular fa-sun text-yellow-400"></i>
-                            <p class="font-semibold">Plein soleil</p>
+                            <p class="font-semibold"> <i class="fa-regular fa-sun text-yellow-400"></i> Plein soleil</p>
+                             <p class="bg-orange-700 p-1  border border-y-orange-950 rounded-[12px] font-medium text-slate-950">stock critique</p>
                         </div>
                         <div class="flex  flex-wrap justify-around">
                             <button class="bg-white border border-zinc-500 px-4 py-2 rounded-[15px] font-medium"><i
@@ -298,7 +299,8 @@
             </div>
         </section>
 
-
+    
+        <!-- dialog pour confirmer la suppression  -->
         <dialog id="confirm-box"
             class="m-auto w-[90%] max-w-[400px] rounded-2xl bg-white p-6 shadow-xl backdrop:bg-black/50 backdrop:backdrop-blur-sm">
 
@@ -318,8 +320,7 @@
                         class="flex-1 border border-gray-300 rounded-xl px-4 py-3 font-medium hover:bg-gray-100 cursor-pointer transition">Annuler</button>
 
                     <button id="confirm-delete" type="button"
-                        class="flex-1 bg-red-600 text-white rounded-xl px-4 py-3 font-medium hover:bg-red-700 cursor-pointer transition">Supprimer
-                        la plante</button>
+                        class="flex-1 bg-red-600 text-white rounded-xl px-4 py-3 font-medium hover:bg-red-700 cursor-pointer transition">confirmer</button>
 
                 </div>
             </div>
