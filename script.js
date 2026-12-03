@@ -69,6 +69,15 @@ const Action_faire = document.getElementById("Action_faire");
 
 const recherche_nom = document.getElementById("recherche_nom");
 
+
+const ville_localiser = document.getElementById("ville_localiser");
+const temperateur = document.getElementById("temperateur");
+const wind_speed = document.getElementById("wind_speed");
+const Pluie = document.getElementById("Pluie");
+const input_ville = document.getElementById("input_ville");
+const button_recher_ville = document.getElementById("button_recher_ville");
+const message_meteo = document.getElementById("message_meteo");
+
 function crreteplant(plant) {
 
     const article = document.createElement("article");
@@ -228,9 +237,9 @@ function Statistique() {
     let resultat2 = allplants.reduce((totale, plante) => totale + plante.quantity, 0);
     stock_totale.textContent = resultat2;
     let resultat3 = allplants.reduce((totale, plante) => totale + plante.price * plante.quantity, 0);
-    totale_Prix.textContent = resultat3;
+    totale_Prix.textContent = resultat3 + " DH"
     let resultat4 = allplants.filter(plante => plante.quantity <= 5).length
-    Stock_critique_5.textContent = resultat4;
+    Stock_critique_5.textContent = resultat4 ;
 
 }
 
@@ -320,7 +329,7 @@ function validation() {
 // fonctionalite d'ajoute une plante
 function Ajouter() {
     let obj = {
-        id: Date.now(),
+        id: "plt-" + Date.now(),
         name: nom_commun.value,
         category: categorie_ajout.value,
         exposition: exposition_ajout.value,
@@ -374,14 +383,16 @@ function Supprimer(id) {
 function recherche_plante() {
     const input_recherche = recherche_nom.value.toLowerCase().trim();
     let resultat5 = allplants.filter(plante => {
-        let recherche_test = plante.name.toLowerCase().includes(input_recherche)
+        let recherche_test1 = plante.name.toLowerCase().includes(input_recherche) 
+        let recherche_test2 = plante.scientificName.toLowerCase().includes(input_recherche)
+
         let categorie_test
         if (filtre_categorie.value === "all") {
             categorie_test = true;
         } else {
             categorie_test = plante.category === filtre_categorie.value
         }
-        return recherche_test && categorie_test
+        return (recherche_test1 || recherche_test2 ) && categorie_test 
     });
     if (Tri.value == "Croissante_Quantité") {
         resultat5.sort((a, b) => a.quantity - b.quantity);
@@ -470,6 +481,8 @@ enregistrer_ajoute.addEventListener("click", (e) => {
     if (Valider == null) {
         Action_faire.textContent = "Ajouter une plante";
         Ajouter();
+        console.log(allplants);
+        
         dialog.close();
     }
     else if (Valider) {
@@ -495,10 +508,42 @@ reset_formulaire_recherche.addEventListener("click", (e) => {
     Formailaire_recherhce.reset();
 })
 
+async function fetchmeteo(city) {
+    const response1= await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+    if(!response1.ok) {
+        throw new Error("Erreur lors de la recupiration de data ")
+    }
+    const data1= await response1.json()
+    
+     const place = data1.results?.[0]
+     if(place == undefined)
+        message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
+     console.log(place);
+     
+      const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
+    if(!response2.ok) {
+        throw new Error("Erreur lors de la recupiration de data ")
+    }
+    const data2 = await response2.json()
+     console.log(data2.current);
+     const ville = data2.current
+     ville_localiser.textContent = place.name + " , " + place.country
+     temperateur.textContent = ville.temperature_2m + " °C ";
+     wind_speed.innerHTML =`<i class="fa-solid fa-wind"></i> Vent ${ville.wind_speed_10m} km/h `
+     Pluie.innerHTML = `<i class="fa-solid fa-droplet"></i>  Pluie ${ville.precipitation} mm`
+}
 
+button_recher_ville.addEventListener("click", (e) => {
+    e.preventDefault();
+   if(input_ville.value === ""){
+    message_meteo.textContent = "Veuillez saisir le nom d’une ville."
+   } 
+      if(input_ville.value !== ""){
+            message_meteo.textContent = "Données météorologiques actualisées avec succès."
 
-
-
+        }
+        fetchmeteo(input_ville.value);
+})
 
 
 
@@ -520,6 +565,8 @@ reset_formulaire_recherche.addEventListener("click", (e) => {
 
 async function init() {
     allplants = await fetchplants();
+
+    fetchmeteo(input_ville.value)
     //les option de Categories
     getCategories();
     afficherCategorie();
