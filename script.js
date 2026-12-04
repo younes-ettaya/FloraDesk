@@ -17,7 +17,7 @@ async function fetchplants() {
         return data.plants;
     } catch (error) {
         console.error(error);
-
+        throw error;
     }
 
 
@@ -513,11 +513,18 @@ async function fetchmeteo(city) {
 
 
 async function init() {
-    if (!localStorage.getItem("data")) {
+    const savedData = localStorage.getItem("data");
+
+    if (savedData === null || savedData === "undefined") {
+
         allplants = await fetchplants();
-        localStorage.setItem("data", JSON.stringify(allplants))
+
+        localStorage.setItem("data", JSON.stringify(allplants));
+
     } else {
-        allplants = JSON.parse(localStorage.getItem("data"))
+
+        allplants = JSON.parse(savedData);
+
     }
 
 
