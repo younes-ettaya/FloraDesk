@@ -117,7 +117,7 @@
                     LE CONSEIL DU JOUR
                 </h3>
 
-                <p class="text-sm">
+                <p class="text-sm" id="info_ville">
                     Vérifiez l’humidité du sol avant d’arroser.
                 </p>
 
@@ -243,8 +243,8 @@
                     </select>
                 </div>
                 <div class=" flex flex-col gap-2 md:col-span-1">
-                    <label for="Tri" class="font-bold">Tri</label>
-                    <select name="tri" id="Tri" class=" rounded-[14px] border border-lime-800 p-2 ">
+                    <label for="tout_case_de_Tri" class="font-bold">Tri</label>
+                    <select name="tri" id="tout_case_de_Tri" class=" rounded-[14px] border border-lime-800 p-2 ">
                         <option value="all">Aucune</option>
                         <option value="A_de_Z">(A-->Z)</option>
                         <option value="Z_de_A">(Z-->A)</option>
@@ -292,6 +292,9 @@
                         </div>
                     </div>
                 </article> -->
+            </div>
+            <div class=" flex flex-col justify-center items-center bg-slate-300 h-40 rounded-[15px] " id="Aucune_plante" hidden >
+                <p class="text-[35px] font-bold">Aucune plante </p>
             </div>
         </section>
 
