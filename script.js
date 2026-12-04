@@ -8,7 +8,7 @@ let Valider = null;
 async function fetchplants() {
     try {
 
-        const response = await fetch("../data/plants.json")
+        const response = await fetch("./data/plants.json")
         if (!response.ok) {
             throw new Error("Erreur lors de la récupération des pays");
         }
