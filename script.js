@@ -1,5 +1,4 @@
 
-
 let allplants = [];
 let array_categorie = []
 let array_exposition = [];
@@ -7,28 +6,40 @@ let array_exposition = [];
 let Valider = null;
 
 async function fetchplants() {
+    try {
 
-    const response = await fetch("../data/plants.json")
-    if (!response.ok) {
-        throw new Error("Erreur lors de la récupération des pays");
+        const response = await fetch("../data/plants.json")
+        if (!response.ok) {
+            throw new Error("Erreur lors de la récupération des pays");
+        }
+
+        const data = await response.json();
+        return data.plants;
+    } catch (error) {
+        console.error(error);
+
     }
-
-    const data = await response.json();
-    return data.plants;
 
 
 }
 
 
 
+//la liste des plantes
 const liste_plants = document.getElementById("liste-plants");
+
+//formulaire pour ajouter une plante
 const dialog = document.getElementById("dialog");
 const btn_ajouter = document.getElementById("btn_ajouter");
+const enregistrer_ajoute = document.getElementById("enregistrer_ajoute");
 const Annuler_Ajouter = document.getElementById("Annuler_Ajouter");
 const fermer_formulaire = document.getElementById("fermer_formulaire");
+
+
+// compteur des plantes
 const compteur_plante = document.getElementById("compteur_plante");
 
-
+//les input de ajouter une plante 
 const nom_commun = document.getElementById("nom_commun");
 const categorie_ajout = document.getElementById("categorie_ajout");
 const exposition_ajout = document.getElementById("exposition_ajout");
@@ -36,13 +47,14 @@ const Quantité_nmber = document.getElementById("Quantité_nmber");
 const prix_input = document.getElementById("prix_input");
 const url_input = document.getElementById("url_input");
 const Formailaire = document.getElementById("Formailaire");
+
+//button pour faire reset a formulaire de recherche ou filtre ou tri
 const reset_formulaire_recherche = document.getElementById("reset_formulaire_recherche");
 
-
+//formulaire pour faire reset a formulaire de recherche ou filtre ou tri
 const Formailaire_recherhce = document.getElementById("Formailaire_recherhce");
 
-
-const enregistrer_ajoute = document.getElementById("enregistrer_ajoute");
+//regex pour valider input D'ajoute une plante
 const error_nom = document.getElementById("error_nom");
 const error_categorie = document.getElementById("error_categorie");
 const error_exposition = document.getElementById("error_exposition");
@@ -50,35 +62,48 @@ const error_Quantité = document.getElementById("error_Quantité");
 const error_prix = document.getElementById("error_prix");
 const error_url = document.getElementById("error_url");
 
+// dialog de confirmer la suppression ou annuler
 const confirm_box = document.getElementById("confirm-box");
 const cancle_delete = document.getElementById("cancle-delete");
 const confirm_delete = document.getElementById("confirm-delete");
 
+
+//pour les options de categories pour filtrer
 const filtre_categorie = document.getElementById("filtre_categorie");
 
-//les statistique
+//les statistique ou dasbord
 const reference = document.getElementById("reference");
 const stock_totale = document.getElementById("stock_totale");
 const totale_Prix = document.getElementById("totale_Prix");
 const Stock_critique_5 = document.getElementById("Stock_critique_5");
 
-const Tri = document.getElementById("Tri");
+//tout les case de Tri
+const Tri = document.getElementById("tout_case_de_Tri");
 
+//la frase qui affiche selon l'action faire
 const Action_faire = document.getElementById("Action_faire");
 
-
+// Recherche une plante par nom
 const recherche_nom = document.getElementById("recherche_nom");
 
-
+//affichage de ville saisir
 const ville_localiser = document.getElementById("ville_localiser");
+
+//les Conditions climatiques qui changer dans la carte de meteo selon la Ville
 const temperateur = document.getElementById("temperateur");
 const wind_speed = document.getElementById("wind_speed");
 const Pluie = document.getElementById("Pluie");
+
+//les information selon input button recherche et message afficher 
 const input_ville = document.getElementById("input_ville");
 const button_recher_ville = document.getElementById("button_recher_ville");
 const message_meteo = document.getElementById("message_meteo");
+const info_ville = document.getElementById("info_ville");
 
-function crreteplant(plant) {
+//if aucune plante
+const Aucune_plante = document.getElementById("Aucune_plante");
+
+function createPlant(plant) {
 
     const article = document.createElement("article");
     article.className = "border border-neutral-500 rounded-[10px] hover:shadow-2xl";
@@ -154,7 +179,7 @@ function crreteplant(plant) {
     button_Modifier.className = "bg-white border hover:shadow-md border-zinc-500 px-4 py-2 rounded-[15px] font-medium";
     button_Modifier.addEventListener("click", () => {
         dialog.showModal();
-        modifier(plant);
+        charge_form_modf(plant);
 
     })
     div4.appendChild(button_Modifier);
@@ -197,100 +222,21 @@ function crreteplant(plant) {
 function afficherplants(plantes) {
     liste_plants.textContent = "";
     compteur_plante.textContent = allplants.length + "  plants";
+    if (plantes.length === 0) {
+        Aucune_plante.hidden = false;
+    } else {
+        Aucune_plante.hidden = true;
+
+    }
     plantes.forEach(plante => {
-        crreteplant(plante);
+        createPlant(plante);
     })
 
 }
 
 
-btn_ajouter.addEventListener("click", () => {
-    dialog.showModal();
-
-})
-Annuler_Ajouter.addEventListener("click", () => {
-    Action_faire.textContent = "Ajouter une plante";
-    nom_commun.removeAttribute("disabled")
-    exposition_ajout.removeAttribute("disabled")
-    url_input.removeAttribute("disabled")
-    Valider = null
-    Formailaire.reset();
-    dialog.close();
-
-
-
-})
-fermer_formulaire.addEventListener("click", () => {
-    Action_faire.textContent = "Ajouter une plante";
-    nom_commun.removeAttribute("disabled")
-    exposition_ajout.removeAttribute("disabled")
-    url_input.removeAttribute("disabled")
-    Valider = null;
-    Formailaire.reset();
-    dialog.close();
-
-})
-
-function Statistique() {
-    let resultat1 = allplants.filter(plante => plante.quantity > 0).length
-    reference.textContent = resultat1
-    let resultat2 = allplants.reduce((totale, plante) => totale + plante.quantity, 0);
-    stock_totale.textContent = resultat2;
-    let resultat3 = allplants.reduce((totale, plante) => totale + plante.price * plante.quantity, 0);
-    totale_Prix.textContent = resultat3 + " DH"
-    let resultat4 = allplants.filter(plante => plante.quantity <= 5).length
-    Stock_critique_5.textContent = resultat4 ;
-
-}
-
-
-// validation pa regex
-nom_commun.addEventListener("input", (e) => {
-    e.preventDefault();
-    if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ]+([ '-][a-zA-ZÀ-ÖØ-öø-ÿ]+)*$/.test(nom_commun.value)) {
-        error_nom.textContent = "Veuillez saisir un nom valide, sans chiffres ni caractères spéciaux"
-        return
-    }
-    else {
-        error_nom.textContent = "";
-    }
-})
-prix_input.addEventListener("input", (e) => {
-    e.preventDefault();
-    if (!/^(?!0+(\.0{1,2})?$)\d+(\.\d{1,2})?$/.test(prix_input.value)) {
-        error_prix.textContent = "Veuillez saisir un prix valide, strictement supérieur à 0."
-        return
-    }
-    else {
-        error_prix.textContent = "";
-    }
-})
-Quantité_nmber.addEventListener("input", (e) => {
-    e.preventDefault();
-
-    if (!/^\d+$/.test(Quantité_nmber.value)) {
-        error_Quantité.textContent = "Veuillez saisir une quantité entière supérieure ou égale à 0"
-        return
-    }
-    else {
-        error_Quantité.textContent = "";
-    }
-
-})
-url_input.addEventListener("input", (e) => {
-    e.preventDefault();
-    if (!/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp|svg)(\?\S*)?$/i.test(url_input.value)) {
-        error_url.textContent = "Veuillez saisir une URL d’image valide."
-        return
-    }
-    else {
-        error_url.textContent = "";
-    }
-})
-
-
 //fonctionnaliter de valider les champs
-function validation() {
+function validation_input() {
     let cheker = true;
     if (nom_commun.value == "") {
         error_nom.textContent = " nom et vide "
@@ -326,13 +272,27 @@ function validation() {
 }
 
 
+function Statistique() {
+    let resultat1 = allplants.filter(plante => plante.quantity > 0).length
+    reference.textContent = resultat1
+    let resultat2 = allplants.reduce((totale, plante) => totale + plante.quantity, 0);
+    stock_totale.textContent = resultat2;
+    let resultat3 = allplants.reduce((totale, plante) => totale + plante.price * plante.quantity, 0);
+    totale_Prix.textContent = resultat3 + " DH"
+    let resultat4 = allplants.filter(plante => plante.quantity <= 5).length
+    Stock_critique_5.textContent = resultat4;
+
+}
+
+
 // fonctionalite d'ajoute une plante
-function Ajouter() {
+function Ajouter_plant() {
     let obj = {
         id: "plt-" + Date.now(),
         name: nom_commun.value,
         category: categorie_ajout.value,
         exposition: exposition_ajout.value,
+        scientificName: "N/B",
         quantity: Number(Quantité_nmber.value),
         price: prix_input.value,
         image: url_input.value
@@ -340,11 +300,17 @@ function Ajouter() {
     }
     allplants.unshift(obj);
     Formailaire.reset();
+    Tri.selectedIndex = 0;
+    filtre_categorie.selectedIndex = 0;
+    recherche_nom.value = "";
+    Formailaire_recherhce.reset();
+    localStorage.setItem("data", JSON.stringify(allplants))
+
 
 }
 
-// fonction de charer input est la fonction qui  return la modification  
-function modifier(plant) {
+// fonction de charger formulaire par les information de plante 
+function charge_form_modf(plant) {
     Valider = plant.id
     nom_commun.value = plant.name,
         nom_commun.setAttribute("disabled", "")
@@ -359,7 +325,8 @@ function modifier(plant) {
 
 
 }
-function returninputModifer(id) {
+// fonction qui return les information changer a la carte plante
+function Modifier(id) {
     const plant = allplants.find((p) => p.id === id)
     plant.name = nom_commun.value;
     plant.category = categorie_ajout.value;
@@ -372,53 +339,27 @@ function returninputModifer(id) {
     url_input.removeAttribute("disabled");
     Valider = null;
     Formailaire.reset();
+    Tri.selectedIndex = 0;
+    filtre_categorie.selectedIndex = 0;
+    recherche_nom.value = "";
+    Formailaire_recherhce.reset();
+    localStorage.setItem("data", JSON.stringify(allplants))
+
 }
 
+//fonction de suppression (plante)
 function Supprimer(id) {
     allplants = allplants.filter(plante => plante.id !== id)
     afficherplants(allplants);
+    Tri.selectedIndex = 0;
+    filtre_categorie.selectedIndex = 0;
+    recherche_nom.value = "";
+    Formailaire_recherhce.reset();
+    localStorage.setItem("data", JSON.stringify(allplants))
 
 }
 
-function recherche_plante() {
-    const input_recherche = recherche_nom.value.toLowerCase().trim();
-    let resultat5 = allplants.filter(plante => {
-        let recherche_test1 = plante.name.toLowerCase().includes(input_recherche) 
-        let recherche_test2 = plante.scientificName.toLowerCase().includes(input_recherche)
-
-        let categorie_test
-        if (filtre_categorie.value === "all") {
-            categorie_test = true;
-        } else {
-            categorie_test = plante.category === filtre_categorie.value
-        }
-        return (recherche_test1 || recherche_test2 ) && categorie_test 
-    });
-    if (Tri.value == "Croissante_Quantité") {
-        resultat5.sort((a, b) => a.quantity - b.quantity);
-    }
-    if (Tri.value == "Décroissante_Quantité") {
-        resultat5.sort((a, b) => b.quantity - a.quantity);
-    }
-    if (Tri.value == "Croissante_Prix") {
-        resultat5.sort((a, b) => a.price - b.price);
-    }
-    if (Tri.value == "Décroissante_Prix") {
-        resultat5.sort((a, b) => b.price - a.price);
-    }
-    if (Tri.value == "Décroissante_Prix") {
-        resultat5.sort((a, b) => b.price - a.price);
-    }
-    if (Tri.value == "A_de_Z") {
-        resultat5.sort((a, b) => a.name.localeCompare(b.name));
-    }
-    if (Tri.value == "Z_de_A") {
-        resultat5.sort((a, b) => b.name.localeCompare(a.name));
-    }
-    afficherplants(resultat5);
-}
-
-// les fonction de charger les options de chaque input categories 
+// les fonction qui charger les options de  categories et exposition dans tout les formulaire
 function getCategories() {
     allplants.forEach(plante => {
         if (!array_categorie.includes(plante.category)) {
@@ -472,118 +413,239 @@ function AfficherfilterCategorie() {
 }
 
 
-enregistrer_ajoute.addEventListener("click", (e) => {
-    e.preventDefault();
+//fonction de recherche par nom ou filtrer par categorie et tri par touts les options
+function recherche_plante() {
+    const input_recherche = recherche_nom.value.toLowerCase().trim();
+    let resultat5 = allplants.filter(plante => {
+        let recherche_test1 = plante.name.toLowerCase().includes(input_recherche)
+        let recherche_test2 = plante.scientificName.toLowerCase().includes(input_recherche)
 
-    if (!validation()) {
-        return;
+        let categorie_test
+        if (filtre_categorie.value === "all") {
+            categorie_test = true;
+        } else {
+            categorie_test = plante.category === filtre_categorie.value
+        }
+        return (recherche_test1 || recherche_test2) && categorie_test
+    });
+    if (Tri.value == "Croissante_Quantité") {
+        resultat5.sort((a, b) => a.quantity - b.quantity);
     }
-    if (Valider == null) {
-        Action_faire.textContent = "Ajouter une plante";
-        Ajouter();
-        console.log(allplants);
-        
-        dialog.close();
+    if (Tri.value == "Décroissante_Quantité") {
+        resultat5.sort((a, b) => b.quantity - a.quantity);
     }
-    else if (Valider) {
-        returninputModifer(Valider);
-        Valider = null;
-        Action_faire.textContent = "Ajouter une plante";
-        dialog.close();
+    if (Tri.value == "Croissante_Prix") {
+        resultat5.sort((a, b) => a.price - b.price);
     }
-    Statistique()
-    afficherplants(allplants)
-
-})
-
-recherche_nom.addEventListener("input", recherche_plante);
-filtre_categorie.addEventListener("change", recherche_plante);
-Tri.addEventListener("change", recherche_plante)
-reset_formulaire_recherche.addEventListener("click", (e) => {
-    e.preventDefault();
-    Tri.selectedIndex = 0;
-    filtre_categorie.selectedIndex = 0;
-    recherche_nom.value = "";
-    afficherplants(allplants);
-    Formailaire_recherhce.reset();
-})
-
-async function fetchmeteo(city) {
-    const response1= await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
-    if(!response1.ok) {
-        throw new Error("Erreur lors de la recupiration de data ")
+    if (Tri.value == "Décroissante_Prix") {
+        resultat5.sort((a, b) => b.price - a.price);
     }
-    const data1= await response1.json()
-    
-     const place = data1.results?.[0]
-     if(place == undefined)
-        message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
-     console.log(place);
-     
-      const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
-    if(!response2.ok) {
-        throw new Error("Erreur lors de la recupiration de data ")
+    if (Tri.value == "Décroissante_Prix") {
+        resultat5.sort((a, b) => b.price - a.price);
     }
-    const data2 = await response2.json()
-     console.log(data2.current);
-     const ville = data2.current
-     ville_localiser.textContent = place.name + " , " + place.country
-     temperateur.textContent = ville.temperature_2m + " °C ";
-     wind_speed.innerHTML =`<i class="fa-solid fa-wind"></i> Vent ${ville.wind_speed_10m} km/h `
-     Pluie.innerHTML = `<i class="fa-solid fa-droplet"></i>  Pluie ${ville.precipitation} mm`
+    if (Tri.value == "A_de_Z") {
+        resultat5.sort((a, b) => a.name.localeCompare(b.name));
+    }
+    if (Tri.value == "Z_de_A") {
+        resultat5.sort((a, b) => b.name.localeCompare(a.name));
+    }
+    afficherplants(resultat5);
+    compteur_plante.textContent = resultat5.length + "  plants";
 }
 
-button_recher_ville.addEventListener("click", (e) => {
-    e.preventDefault();
-   if(input_ville.value === ""){
-    message_meteo.textContent = "Veuillez saisir le nom d’une ville."
-   } 
-      if(input_ville.value !== ""){
-            message_meteo.textContent = "Données météorologiques actualisées avec succès."
+// fetch data meteo 
+async function fetchmeteo(city) {
+    try {
 
+        const response1 = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`)
+        if (!response1.ok) {
+            throw new Error("Erreur lors de la recupiration de data ")
         }
-        fetchmeteo(input_ville.value);
-})
+        const data1 = await response1.json()
 
+        const place = data1.results?.[0]
+        if (place == undefined)
+            message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
+        console.log(place);
 
+        const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
+        if (!response2.ok) {
+            throw new Error("Erreur lors de la recupiration de data ")
+        }
+        const data2 = await response2.json()
+        console.log(data2.current);
+        const ville = data2.current
+        ville_localiser.textContent = place.name + " , " + place.country
+        temperateur.textContent = ville.temperature_2m + " °C ";
+        wind_speed.innerHTML = `<i class="fa-solid fa-wind"></i> Vent ${ville.wind_speed_10m} km/h `
+        Pluie.innerHTML = `<i class="fa-solid fa-droplet"></i>  Pluie ${ville.precipitation} mm`
+        info_ville.textContent = place.name + " à la region de  " + place.admin1
+    } catch (error) {
+        console.error(error);
 
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
+}
 
 
 
 async function init() {
-    allplants = await fetchplants();
+    if (!localStorage.getItem("data")) {
+        allplants = await fetchplants();
+        localStorage.setItem("data", JSON.stringify(allplants))
+    } else {
+        allplants = JSON.parse(localStorage.getItem("data"))
+    }
+
+
+
 
     fetchmeteo(input_ville.value)
-    //les option de Categories
+
+    //les options de Categories pour formulaire d'ajoute
     getCategories();
     afficherCategorie();
 
-    //les option de exposition
+    //les options de expositions pour formulaire d'ajoute
     getexposition();
     afficherexposition();
 
-    // les option de filter par categories
+    // les options de filter par categories pour formulaire de recherche
     filterCategories();
     AfficherfilterCategorie();
 
-    // les statistiques
+    // les statistiques (dasbord)
     Statistique();
 
+    //buton pour afficher dialog ou formulaire  D'ajoute
+    btn_ajouter.addEventListener("click", () => {
+        dialog.showModal();
+
+    })
+
+    //button D'annuler l'ajoute
+    Annuler_Ajouter.addEventListener("click", () => {
+        Action_faire.textContent = "Ajouter une plante";
+        nom_commun.removeAttribute("disabled")
+        exposition_ajout.removeAttribute("disabled")
+        url_input.removeAttribute("disabled")
+        Valider = null
+        Formailaire.reset();
+        dialog.close();
+
+
+
+    })
+
+    // comme button annuler (X) pour fermer formulaire
+    fermer_formulaire.addEventListener("click", () => {
+        Action_faire.textContent = "Ajouter une plante";
+        nom_commun.removeAttribute("disabled")
+        exposition_ajout.removeAttribute("disabled")
+        url_input.removeAttribute("disabled")
+        Valider = null;
+        Formailaire.reset();
+        dialog.close();
+
+    })
+
+    // validation de input par regex 
+    nom_commun.addEventListener("input", (e) => {
+        e.preventDefault();
+        if (!/^[a-zA-ZÀ-ÖØ-öø-ÿ]+([ '-][a-zA-ZÀ-ÖØ-öø-ÿ]+)*$/.test(nom_commun.value)) {
+            error_nom.textContent = "Veuillez saisir un nom valide, sans chiffres ni caractères spéciaux"
+            return
+        }
+        else {
+            error_nom.textContent = "";
+        }
+    })
+    prix_input.addEventListener("input", (e) => {
+        e.preventDefault();
+        if (!/^(?!0+(\.0{1,2})?$)\d+(\.\d{1,2})?$/.test(prix_input.value)) {
+            error_prix.textContent = "Veuillez saisir un prix valide, strictement supérieur à 0."
+            return
+        }
+        else {
+            error_prix.textContent = "";
+        }
+    })
+    Quantité_nmber.addEventListener("input", (e) => {
+        e.preventDefault();
+
+        if (!/^\d+$/.test(Quantité_nmber.value)) {
+            error_Quantité.textContent = "Veuillez saisir une quantité entière supérieure ou égale à 0"
+            return
+        }
+        else {
+            error_Quantité.textContent = "";
+        }
+
+    })
+    url_input.addEventListener("input", (e) => {
+        e.preventDefault();
+        if (!/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp|svg)(\?\S*)?$/i.test(url_input.value)) {
+            error_url.textContent = "Veuillez saisir une URL d’image valide."
+            return
+        }
+        else {
+            error_url.textContent = "";
+        }
+    })
+
+    // button d'ajouter une plante a tableaux
+    enregistrer_ajoute.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        if (!validation_input()) {
+            return;
+        }
+        if (Valider == null) {
+            Action_faire.textContent = "Ajouter une plante";
+            Ajouter_plant();
+            console.log(allplants);
+
+            dialog.close();
+        }
+        else if (Valider) {
+            Modifier(Valider);
+            Valider = null;
+            Action_faire.textContent = "Ajouter une plante";
+            dialog.close();
+        }
+        Statistique()
+        afficherplants(allplants)
+
+    })
+
+    // recherche par nom et filtre par categories et tri
+    recherche_nom.addEventListener("input", recherche_plante);
+    filtre_categorie.addEventListener("change", recherche_plante);
+    Tri.addEventListener("change", recherche_plante)
+
+    // button de reset formulaire de recherche et filtre
+    reset_formulaire_recherche.addEventListener("click", (e) => {
+        e.preventDefault();
+        Tri.selectedIndex = 0;
+        filtre_categorie.selectedIndex = 0;
+        recherche_nom.value = "";
+        afficherplants(allplants);
+        Formailaire_recherhce.reset();
+    })
+
+    //button l'orsque utilisateur saisir une ville pour afficher meteo
+    button_recher_ville.addEventListener("click", (e) => {
+        e.preventDefault();
+        if (input_ville.value === "") {
+            message_meteo.textContent = "Veuillez saisir le nom d’une ville."
+        }
+        if (input_ville.value !== "") {
+            message_meteo.textContent = "Données météorologiques actualisées avec succès."
+
+        }
+        fetchmeteo(input_ville.value);
+    })
     afficherplants(allplants);
-    console.log(allplants);
 
 
 
