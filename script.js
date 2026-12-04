@@ -24,7 +24,6 @@ async function fetchplants() {
 }
 
 
-
 //la liste des plantes
 const liste_plants = document.getElementById("liste-plants");
 
@@ -103,6 +102,9 @@ const info_ville = document.getElementById("info_ville");
 //if aucune plante
 const Aucune_plante = document.getElementById("Aucune_plante");
 
+const ilya_ville = document.getElementById("ilya_ville");
+const Aucune_ville = document.getElementById("Aucune_ville");
+
 function createPlant(plant) {
 
     const article = document.createElement("article");
@@ -111,7 +113,7 @@ function createPlant(plant) {
 
     const imag = document.createElement("img");
     imag.className = "rounded-t-[8px] w-full h-[250px] object-cover";
-    imag.src = plant?.image || "asset/par_defaut.png";
+    imag.src = plant?.image || "asset/plante_par_defaut.webp";
     article.appendChild(imag);
 
     const div = document.createElement("div");
@@ -464,10 +466,17 @@ async function fetchmeteo(city) {
         const data1 = await response1.json()
 
         const place = data1.results?.[0]
-        if (place == undefined)
+        if (place == undefined) {
             message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
-        console.log(place);
+           Aucune_ville.hidden = false;
+           ilya_ville.hidden= true;
+        }else{
+             Aucune_ville.hidden = true;
+           ilya_ville.hidden=false
+        }
 
+        console.log(place);
+        
         const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
         if (!response2.ok) {
             throw new Error("Erreur lors de la recupiration de data ")
@@ -479,10 +488,24 @@ async function fetchmeteo(city) {
         temperateur.textContent = ville.temperature_2m + " °C ";
         wind_speed.innerHTML = `<i class="fa-solid fa-wind"></i> Vent ${ville.wind_speed_10m} km/h `
         Pluie.innerHTML = `<i class="fa-solid fa-droplet"></i>  Pluie ${ville.precipitation} mm`
-        info_ville.textContent = place.name + " à la region de  " + place.admin1
+        if (ville.precipitation > 0) {
+            info_ville.textContent="Il pleut aujourd’hui. Réduisez l’arrosage extérieur.";
+        }
+        else if (ville.temperature_2m >= 30) {
+            info_ville.textContent="Forte chaleur : arrosez vos plantes tôt le matin ou en soirée.";
+        }
+        else if (ville.temperature_2m <= 5) {
+            info_ville.textContent="Risque de froid : protégez les plantes sensibles.";
+        }
+        else if (ville.wind_speed_10m >= 40) {
+            info_ville.textContent="Vent fort : protégez les plantes fragiles.";
+        }
+        else {
+            info_ville.textContent="Conditions favorables : maintenez votre routine habituelle d’entretien.";
+        }
     } catch (error) {
         console.error(error);
-
+       
     }
 
 }
