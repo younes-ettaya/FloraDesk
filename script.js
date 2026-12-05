@@ -510,7 +510,7 @@ async function fetchmeteo(city) {
         const place = data1.results?.[0]
         if (place == undefined) {
             message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
-            message_erreur.textContent = "Ville introuvable";
+            message_erreur.textContent = "Aucune Ville";
             Aucune_ville.hidden = false;
             ilya_ville.hidden = true;
             return;
@@ -553,7 +553,7 @@ async function fetchmeteo(city) {
         console.error(error);
         Aucune_ville.hidden = false;
         ilya_ville.hidden = true;
-        message_erreur.textContent =" Erreur de connexion";
+        message_erreur.textContent ="connexion";
          message_meteo.textContent = "Impossible de récupérer les données météo.";
     }
 
