@@ -104,6 +104,9 @@ const Aucune_plante = document.getElementById("Aucune_plante");
 
 const ilya_ville = document.getElementById("ilya_ville");
 const Aucune_ville = document.getElementById("Aucune_ville");
+const message_erreur = document.getElementById("message_erreur");
+
+
 
 function createPlant(plant) {
 
@@ -239,40 +242,68 @@ function afficherplants(plantes) {
 
 //fonctionnaliter de valider les champs
 function validation_input() {
+
     let cheker = true;
-    if (nom_commun.value == "") {
-        error_nom.textContent = " nom et vide "
+
+    if (!nom_commun.disabled &&
+        !/^[a-zA-ZÀ-ÖØ-öø-ÿ]+([ '-][a-zA-ZÀ-ÖØ-öø-ÿ]+)*$/.test(nom_commun.value.trim())) {
+
+        error_nom.textContent = "Veuillez saisir un nom valide.";
         cheker = false;
 
+    } else {
+        error_nom.textContent = "";
     }
-    if (categorie_ajout.value == "") {
-        error_categorie.textContent = "categorie et vide "
+
+    if (categorie_ajout.value === "") {
+
+        error_categorie.textContent = "Veuillez choisir une catégorie.";
         cheker = false;
 
+    } else {
+        error_categorie.textContent = "";
     }
-    if (exposition_ajout.value == "") {
-        error_exposition.textContent = "exposition et vide "
+
+    if (!exposition_ajout.disabled && exposition_ajout.value === "") {
+
+        error_exposition.textContent = "Veuillez choisir une exposition.";
         cheker = false;
 
+    } else {
+        error_exposition.textContent = "";
     }
-    if (Quantité_nmber.value == "") {
-        error_Quantité.textContent = "Quantité et vide "
+
+    if (!/^\d+$/.test(Quantité_nmber.value)) {
+
+        error_Quantité.textContent = "Veuillez saisir une quantité entière supérieure ou égale à 0.";
         cheker = false;
 
+    } else {
+        error_Quantité.textContent = "";
     }
-    if (prix_input.value == "") {
-        error_prix.textContent = "prix et vide "
+
+    if (!/^(?!0+(\.0{1,2})?$)\d+(\.\d{1,2})?$/.test(prix_input.value)) {
+
+        error_prix.textContent = "Veuillez saisir un prix strictement supérieur à 0.";
         cheker = false;
 
+    } else {
+        error_prix.textContent = "";
     }
 
+    if (!url_input.disabled &&
+        url_input.value.trim() !== "" &&
+        !/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp|svg)(\?\S*)?$/i.test(url_input.value.trim())) {
+
+        error_url.textContent = "Veuillez saisir une URL d’image valide.";
+        cheker = false;
+
+    } else {
+        error_url.textContent = "";
+    }
 
     return cheker;
-
-
-
 }
-
 
 function Statistique() {
     let resultat1 = allplants.filter(plante => plante.quantity > 0).length
@@ -313,6 +344,7 @@ function Ajouter_plant() {
 
 // fonction de charger formulaire par les information de plante 
 function charge_form_modf(plant) {
+    reset_errors()
     Valider = plant.id
     nom_commun.value = plant.name,
         nom_commun.setAttribute("disabled", "")
@@ -326,6 +358,16 @@ function charge_form_modf(plant) {
     Action_faire.textContent = "Modification";
 
 
+}
+
+
+function reset_errors() {
+    error_nom.textContent = "";
+    error_categorie.textContent = "";
+    error_exposition.textContent = "";
+    error_Quantité.textContent = "";
+    error_prix.textContent = "";
+    error_url.textContent = "";
 }
 // fonction qui return les information changer a la carte plante
 function Modifier(id) {
@@ -468,15 +510,17 @@ async function fetchmeteo(city) {
         const place = data1.results?.[0]
         if (place == undefined) {
             message_meteo.textContent = "Ville introuvable. Veuillez vérifier le nom saisi."
-           Aucune_ville.hidden = false;
-           ilya_ville.hidden= true;
-        }else{
-             Aucune_ville.hidden = true;
-           ilya_ville.hidden=false
+            message_erreur.textContent = "Ville introuvable";
+            Aucune_ville.hidden = false;
+            ilya_ville.hidden = true;
+            return;
+        } else {
+            Aucune_ville.hidden = true;
+            ilya_ville.hidden = false
         }
 
         console.log(place);
-        
+
         const response2 = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,wind_speed_10m,precipitation,weather_code,relative_humidity_2m`)
         if (!response2.ok) {
             throw new Error("Erreur lors de la recupiration de data ")
@@ -489,23 +533,28 @@ async function fetchmeteo(city) {
         wind_speed.innerHTML = `<i class="fa-solid fa-wind"></i> Vent ${ville.wind_speed_10m} km/h `
         Pluie.innerHTML = `<i class="fa-solid fa-droplet"></i>  Pluie ${ville.precipitation} mm`
         if (ville.precipitation > 0) {
-            info_ville.textContent="Il pleut aujourd’hui. Réduisez l’arrosage extérieur.";
+            info_ville.textContent = "Il pleut aujourd’hui. Réduisez l’arrosage extérieur.";
         }
         else if (ville.temperature_2m >= 30) {
-            info_ville.textContent="Forte chaleur : arrosez vos plantes tôt le matin ou en soirée.";
+            info_ville.textContent = "Forte chaleur : arrosez vos plantes tôt le matin ou en soirée.";
         }
         else if (ville.temperature_2m <= 5) {
-            info_ville.textContent="Risque de froid : protégez les plantes sensibles.";
+            info_ville.textContent = "Risque de froid : protégez les plantes sensibles.";
         }
         else if (ville.wind_speed_10m >= 40) {
-            info_ville.textContent="Vent fort : protégez les plantes fragiles.";
+            info_ville.textContent = "Vent fort : protégez les plantes fragiles.";
         }
         else {
-            info_ville.textContent="Conditions favorables : maintenez votre routine habituelle d’entretien.";
+            info_ville.textContent = "Conditions favorables : maintenez votre routine habituelle d’entretien.";
         }
+                message_meteo.textContent = "Données météorologiques actualisées avec succès.";
+
     } catch (error) {
         console.error(error);
-       
+        Aucune_ville.hidden = false;
+        ilya_ville.hidden = true;
+        message_erreur.textContent =" Erreur de connexion";
+         message_meteo.textContent = "Impossible de récupérer les données météo.";
     }
 
 }
@@ -549,18 +598,21 @@ async function init() {
 
     //buton pour afficher dialog ou formulaire  D'ajoute
     btn_ajouter.addEventListener("click", () => {
+        reset_errors()
         dialog.showModal();
 
     })
 
     //button D'annuler l'ajoute
     Annuler_Ajouter.addEventListener("click", () => {
+
         Action_faire.textContent = "Ajouter une plante";
         nom_commun.removeAttribute("disabled")
         exposition_ajout.removeAttribute("disabled")
         url_input.removeAttribute("disabled")
         Valider = null
         Formailaire.reset();
+        reset_errors()
         dialog.close();
 
 
@@ -575,6 +627,7 @@ async function init() {
         url_input.removeAttribute("disabled")
         Valider = null;
         Formailaire.reset();
+        reset_errors()
         dialog.close();
 
     })
@@ -614,7 +667,8 @@ async function init() {
     })
     url_input.addEventListener("input", (e) => {
         e.preventDefault();
-        if (!/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp|svg)(\?\S*)?$/i.test(url_input.value)) {
+        if (url_input.value.trim() !== "" &&
+            !/^https?:\/\/\S+\.(jpg|jpeg|png|gif|webp|svg)(\?\S*)?$/i.test(url_input.value.trim())) {
             error_url.textContent = "Veuillez saisir une URL d’image valide."
             return
         }
@@ -666,14 +720,12 @@ async function init() {
     //button l'orsque utilisateur saisir une ville pour afficher meteo
     button_recher_ville.addEventListener("click", (e) => {
         e.preventDefault();
-        if (input_ville.value === "") {
+        if (input_ville.value.trim() === "") {
             message_meteo.textContent = "Veuillez saisir le nom d’une ville."
+             return
         }
-        if (input_ville.value !== "") {
-            message_meteo.textContent = "Données météorologiques actualisées avec succès."
-
-        }
-        fetchmeteo(input_ville.value);
+       
+        fetchmeteo(input_ville.value.trim());
     })
     afficherplants(allplants);
 
