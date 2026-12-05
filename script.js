@@ -111,7 +111,7 @@ const message_erreur = document.getElementById("message_erreur");
 function createPlant(plant) {
 
     const article = document.createElement("article");
-    article.className = "border border-neutral-500 rounded-[10px] hover:shadow-2xl";
+    article.className = "border-2 border-emerald-800 rounded-[10px] hover:shadow-2xl";
     liste_plants.appendChild(article);
 
     const imag = document.createElement("img");
@@ -170,9 +170,9 @@ function createPlant(plant) {
         const stock = document.createElement("p");
 
         stock.className = "bg-orange-700 p-1 border border-y-orange-950 rounded-[12px] font-medium text-slate-950";
-
+         
         stock.textContent = "Stock critique";
-
+        article.className =" border-2 border-red-900 rounded-[14px]"
         div3.appendChild(stock);
     }
 
