@@ -226,7 +226,7 @@ function createPlant(plant) {
 
 function afficherplants(plantes) {
     liste_plants.textContent = "";
-    compteur_plante.textContent = allplants.length + "  plants";
+    compteur_plante.textContent = allplants.length + "  plantes ";
     if (plantes.length === 0) {
         Aucune_plante.hidden = false;
     } else {
