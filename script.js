@@ -10,7 +10,7 @@ async function fetchplants() {
 
         const response = await fetch("./data/plants.json")
         if (!response.ok) {
-            throw new Error("Erreur lors de la récupération des pays");
+            throw new Error("Erreur lors de la récupération des plants");
         }
 
         const data = await response.json();
